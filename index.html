@@ -1,346 +1,253 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Emir's Mini Studio bağımsız oyun stüdyosu.">
-<title>Emir's Mini Studio</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23080b12'/%3E%3Ctext x='50' y='65' font-size='43' font-weight='bold' text-anchor='middle' fill='%23168cff'%3EEMS%3C/text%3E%3C/svg%3E">
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Emir's Mini Studio bağımsız oyun stüdyosu.">
+  <title>Emir's Mini Studio</title>
 
-html {
-  scroll-behavior: smooth;
-}
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-body {
-  background: #080b12;
-  color: #f5f7fa;
-  font-family: Arial, Helvetica, sans-serif;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-/* HEADER */
+    body {
+      background: #080b12;
+      color: #f5f7fa;
+      font-family: Arial, Helvetica, sans-serif;
+    }
 
-header {
-  min-height: 85px;
-  padding: 15px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #090e18;
-  border-bottom: 1px solid #202b3b;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
+    header {
+      min-height: 80px;
+      padding: 15px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #090e18;
+      border-bottom: 1px solid #202b3b;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-}
+    .logo {
+      color: white;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
 
-.logo-mark {
-  color: #168cff;
-  font-size: 35px;
-  font-weight: 900;
-  letter-spacing: -3px;
-}
+    .logo span {
+      color: #168cff;
+    }
 
-.logo-name {
-  color: white;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1.4px;
-}
+    nav {
+      display: flex;
+      gap: 24px;
+    }
 
-.logo-name b {
-  color: #168cff;
-}
+    nav a {
+      color: #dce4ef;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+    }
 
-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
+    nav a:hover {
+      color: #168cff;
+    }
 
-nav a {
-  color: #dce4ef;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-  transition: .2s;
-}
+    .hero {
+      min-height: 440px;
+      padding: 90px 9%;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 45%, #12345a 0%, transparent 38%),
+        linear-gradient(120deg, #080b12, #101c2d);
+    }
 
-nav a:hover {
-  color: #168cff;
-}
+    .hero-content {
+      max-width: 760px;
+    }
 
-.lang {
-  background: transparent;
-  border: 1px solid #168cff;
-  color: white;
-  padding: 9px 13px;
-  border-radius: 6px;
-  cursor: pointer;
-}
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
 
-/* HERO */
+    .blue {
+      color: #168cff;
+    }
 
-.hero {
-  min-height: 470px;
-  padding: 90px 9%;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(circle at 80% 45%, #12345a 0%, transparent 38%),
-    linear-gradient(120deg, #080b12, #101c2d);
-}
+    .hero p {
+      margin: 22px 0 30px;
+      color: #aab8ca;
+      font-size: 19px;
+      line-height: 1.6;
+    }
 
-.hero-content {
-  max-width: 750px;
-}
+    .main-button {
+      display: inline-block;
+      padding: 15px 25px;
+      background: #168cff;
+      color: #07111d;
+      text-decoration: none;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
 
-.hero h1 {
-  font-size: clamp(43px, 7vw, 76px);
-  line-height: 1.08;
-  font-weight: 900;
-  letter-spacing: -2px;
-}
+    .main-button:hover {
+      background: #62b5ff;
+      transform: translateY(-2px);
+    }
 
-.blue {
-  color: #168cff;
-}
+    section {
+      padding: 70px 8%;
+    }
 
-.hero p {
-  margin-top: 22px;
-  margin-bottom: 30px;
-  color: #aab8ca;
-  font-size: 19px;
-  line-height: 1.6;
-}
+    .games {
+      min-height: 250px;
+      text-align: center;
+      background: #0a101b;
+      border-top: 1px solid #1b2a3d;
+      border-bottom: 1px solid #1b2a3d;
+    }
 
-.main-button {
-  display: inline-block;
-  padding: 15px 25px;
-  background: #168cff;
-  color: #07111d;
-  text-decoration: none;
-  border-radius: 7px;
-  font-weight: bold;
-  transition: .2s;
-}
+    .section-title {
+      font-size: 29px;
+      font-weight: 800;
+      text-align: left;
+    }
 
-.main-button:hover {
-  background: #62b5ff;
-  transform: translateY(-2px);
-}
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 29px;
+      background: #168cff;
+      margin-right: 15px;
+      vertical-align: -5px;
+      border-radius: 5px;
+    }
 
-/* GAMES */
+    .coming-soon {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 18px 30px;
+      color: #168cff;
+      border: 2px solid #168cff;
+      border-radius: 10px;
+      font-size: clamp(24px, 5vw, 38px);
+      font-weight: 900;
+      letter-spacing: 4px;
+      box-shadow: 0 0 25px #168cff33;
+    }
 
-section {
-  padding: 70px 8%;
-}
+    .about {
+      background: #0d1522;
+    }
 
-.games {
-  min-height: 210px;
-  background: #0a101b;
-  border-top: 1px solid #1b2a3d;
-  border-bottom: 1px solid #1b2a3d;
-}
+    .about p {
+      max-width: 700px;
+      margin-top: 20px;
+      color: #aab8ca;
+      font-size: 17px;
+      line-height: 1.7;
+    }
 
-.section-title {
-  font-size: 29px;
-  font-weight: 800;
-}
+    footer {
+      padding: 25px 8%;
+      color: #8997a9;
+      text-align: center;
+      border-top: 1px solid #202b3b;
+      font-size: 14px;
+    }
 
-.section-title::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 29px;
-  background: #168cff;
-  margin-right: 15px;
-  vertical-align: -5px;
-  border-radius: 5px;
-}
+    @media (max-width: 600px) {
+      header {
+        padding: 15px 5%;
+      }
 
-/* ABOUT */
+      nav {
+        gap: 14px;
+      }
 
-.about {
-  background: #0d1522;
-}
+      nav a {
+        font-size: 12px;
+      }
 
-.about p {
-  max-width: 760px;
-  margin-top: 25px;
-  color: #aab8ca;
-  font-size: 16px;
-  line-height: 1.9;
-}
+      .logo {
+        font-size: 15px;
+      }
 
-/* FOOTER */
+      .hero {
+        min-height: 390px;
+        padding: 70px 7%;
+      }
 
-footer {
-  padding: 30px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 18px;
-  background: #080b12;
-  color: #8290a3;
-  font-size: 13px;
-  border-top: 1px solid #202b3b;
-}
+      .hero p {
+        font-size: 16px;
+      }
 
-.footer-logo {
-  color: white;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.footer-logo span {
-  color: #168cff;
-}
-
-/* MOBILE */
-
-@media(max-width: 750px) {
-  header {
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  nav {
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 17px;
-  }
-
-  .hero {
-    min-height: 390px;
-    padding: 65px 7%;
-  }
-
-  section {
-    padding: 55px 7%;
-  }
-
-  footer {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-</style>
+      section {
+        padding: 55px 7%;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <header>
+    <a class="logo" href="#">EMIR'S <span>MINI STUDIO</span></a>
 
-<header>
+    <nav>
+      <a href="#oyunlar">Oyunlar</a>
+      <a href="#hakkimda">Hakkımda</a>
+    </nav>
+  </header>
 
-<a href="#home" class="logo">
-  <span class="logo-mark">EMS</span>
-  <span class="logo-name">
-    EMIR'S <b>MINI</b> STUDIO
-  </span>
-</a>
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>
+          HAYAL ET.<br>
+          <span class="blue">OYUN YAP.</span>
+        </h1>
+        <p>
+          Emir's Mini Studio'ya hoş geldin! Kendi oyunlarımı burada
+          geliştiriyor ve paylaşıyorum.
+        </p>
+        <a class="main-button" href="#oyunlar">Oyunları Gör</a>
+      </div>
+    </section>
 
-<nav>
-  <a href="#home" data-tr="Ana Sayfa" data-en="Home">Ana Sayfa</a>
-  <a href="#games" data-tr="Oyunlar" data-en="Games">Oyunlar</a>
-  <a href="#about" data-tr="Hakkımızda" data-en="About">Hakkımızda</a>
-  <a href="#contact" data-tr="Destek" data-en="Support">Destek</a>
-  <button class="lang" onclick="toggleLanguage()">TR / EN</button>
-</nav>
+    <section class="games" id="oyunlar">
+      <h2 class="section-title">Oyunlarım</h2>
+      <div class="coming-soon">ÇOK YAKINDA</div>
+    </section>
 
-</header>
+    <section class="about" id="hakkimda">
+      <h2 class="section-title">Hakkımda</h2>
+      <p>
+        Merhaba! Ben Emir. Oyun yapmayı seviyorum ve kendi projelerimi
+        Emir's Mini Studio adıyla paylaşıyorum. Yeni oyunlarım yakında burada!
+      </p>
+    </section>
+  </main>
 
-<main>
-
-<div class="hero" id="home">
-  <div class="hero-content">
-
-    <h1>
-      EMIR'S<br>
-      <span class="blue">MINI STUDIO</span>
-    </h1>
-
-    <p
-      data-tr="Küçük bir stüdyo, büyük hayaller. Bağımsız oyun dünyamıza hoş geldin."
-      data-en="A small studio, big dreams. Welcome to our independent gaming world.">
-      Küçük bir stüdyo, büyük hayaller. Bağımsız oyun dünyamıza hoş geldin.
-    </p>
-
-    <a href="#games" class="main-button"
-       data-tr="Oyunları Keşfet →"
-       data-en="Explore Games →">
-       Oyunları Keşfet →
-    </a>
-
-  </div>
-</div>
-
-<section class="games" id="games">
-  <h2 class="section-title"
-      data-tr="Oyunlarımız"
-      data-en="Our Games">
-      Oyunlarımız
-  </h2>
-</section>
-
-<section class="about" id="about">
-
-  <h2 class="section-title"
-      data-tr="Hakkımızda"
-      data-en="About Us">
-      Hakkımızda
-  </h2>
-
-  <p
-    data-tr="Emir's Mini Studio, özgün fikirleri oyunlara dönüştürmek amacıyla kurulmuş bağımsız bir oyun stüdyosudur. Hedefimiz oyunculara kaliteli, eğlenceli ve unutulmaz deneyimler sunmaktır."
-    data-en="Emir's Mini Studio is an independent game studio created to turn original ideas into games. Our goal is to provide players with quality, fun and unforgettable experiences.">
-    Emir's Mini Studio, özgün fikirleri oyunlara dönüştürmek amacıyla kurulmuş bağımsız bir oyun stüdyosudur. Hedefimiz oyunculara kaliteli, eğlenceli ve unutulmaz deneyimler sunmaktır.
-  </p>
-
-</section>
-
-</main>
-
-<footer id="contact">
-
-  <div class="footer-logo">
-    EMIR'S <span>MINI</span> STUDIO
-  </div>
-
-  <span>© 2026 Emir's Mini Studio. All rights reserved.</span>
-
-  <span>Independent Game Studio</span>
-
-</footer>
-
-<script>
-let language = "tr";
-
-function toggleLanguage() {
-  language = language === "tr" ? "en" : "tr";
-
-  document.documentElement.lang = language;
-
-  document.querySelectorAll("[data-tr]").forEach(element => {
-    element.textContent = element.getAttribute("data-" + language);
-  });
-}
-</script>
-
+  <footer>
+    © 2026 Emir's Mini Studio
+  </footer>
 </body>
 </html>
-
-
-
